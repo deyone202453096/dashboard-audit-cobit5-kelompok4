@@ -22,28 +22,62 @@ PROGRAM = [
         "file": "pages/1_Audit_Alammu.py",
         "judul": "Audit SI Penjualan",
         "objek": "CV Seleksi Alam Muria (Alammu)",
-        "info": "30 pertanyaan, jawaban Ya/Tidak/N/A, laporan Excel.",
+        "deskripsi": (
+            "Formulir untuk mengevaluasi pengelolaan sistem informasi "
+            "penjualan pada CV Seleksi Alam Muria. Pertanyaan disusun "
+            "berdasarkan lima domain COBIT 5, yaitu EDM, APO, BAI, DSS, "
+            "dan MEA, lalu hasilnya ditampilkan dalam bentuk tabel dan grafik."
+        ),
+        "detail": [
+            "30 pertanyaan, dipetakan ke kode proses COBIT 5",
+            "Jawaban: Ya, Tidak, atau N/A",
+            "Hasil: persentase jawaban Ya dan grafik per domain",
+            "Unduh: laporan Excel",
+        ],
         "icon": "🛒",
     },
     {
         "file": "pages/2_Audit_Aliz.py",
         "judul": "Audit SI dan Arsip Digital",
         "objek": "PT Aliz Dinamika",
-        "info": "25 pertanyaan, skala 1-5, laporan PDF.",
+        "deskripsi": (
+            "Formulir simulasi audit untuk menilai pengelolaan sistem "
+            "informasi dan dokumen digital (arsip). Lima domain COBIT 5 "
+            "masing-masing diperiksa lewat lima komponen pemeriksaan, "
+            "kemudian dihitung skor dan kategorinya."
+        ),
+        "detail": [
+            "25 pertanyaan (5 domain × 5 komponen)",
+            "Skala penilaian 1-5, dari Sangat Buruk sampai Sangat Baik",
+            "Hasil: skor, rata-rata, dan kategori per domain",
+            "Unduh: laporan PDF",
+        ],
         "icon": "🗂️",
     },
     {
-        "file": None,
-        "judul": "Program Teman 2",
-        "objek": "Segera hadir",
-        "info": "Belum ditambahkan.",
-        "icon": "⏳",
+        "file": "pages/3_Audit_KAI.py",
+        "judul": "Audit SI Access by KAI",
+        "objek": "PT Kereta Api Indonesia (Persero)",
+        "deskripsi": (
+            "Formulir audit sistem pemesanan tiket Access by KAI dengan "
+            "acuan COBIT 2019 yang distrukturkan dalam lima komponen COSO. "
+            "Auditor mengisi status, skor, dan catatan berdasarkan bukti, "
+            "lalu menyusun temuan, rekomendasi, dan kesimpulan."
+        ),
+        "detail": [
+            "40 pertanyaan dalam 5 komponen COSO",
+            "Status (Ya, Sebagian, Tidak) dan skor 0-4",
+            "Dilengkapi temuan, rekomendasi, kesimpulan, dan log bukti",
+            "Unduh: laporan Excel dan CSV",
+        ],
+        "icon": "🚆",
     },
     {
         "file": None,
         "judul": "Program Teman 3",
         "objek": "Segera hadir",
-        "info": "Belum ditambahkan.",
+        "deskripsi": "Formulir audit ini belum ditambahkan ke dashboard.",
+        "detail": [],
         "icon": "⏳",
     },
 ]
@@ -55,7 +89,9 @@ for i, p in enumerate(PROGRAM):
         with st.container(border=True):
             st.markdown(f"### {p['icon']} {p['judul']}")
             st.write(f"**{p['objek']}**")
-            st.caption(p["info"])
+            st.write(p["deskripsi"])
+            if p["detail"]:
+                st.markdown("\n".join(f"- {d}" for d in p["detail"]))
             if p["file"]:
                 st.page_link(p["file"], label="Buka formulir audit", icon="➡️")
             else:
