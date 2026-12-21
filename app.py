@@ -73,12 +73,22 @@ PROGRAM = [
         "icon": "🚆",
     },
     {
-        "file": None,
-        "judul": "Program Teman 3",
-        "objek": "Segera hadir",
-        "deskripsi": "Formulir audit ini belum ditambahkan ke dashboard.",
-        "detail": [],
-        "icon": "⏳",
+        "file": "pages/4_Audit_Maju.py",
+        "judul": "Audit SI Berbasis COBIT (Umum)",
+        "objek": "PT Maju Jaya (contoh)",
+        "deskripsi": (
+            "Prototipe formulir audit sistem informasi dengan lima domain "
+            "COBIT dan lima indikator per domain. Auditor memberi skor "
+            "lewat slider, lalu aplikasi menghitung rata-rata, tingkat, "
+            "grafik, dan rekomendasi awal untuk tiap domain."
+        ),
+        "detail": [
+            "25 indikator (5 domain × 5 indikator)",
+            "Skala penilaian 0-5, dari Belum ada sampai Optimal",
+            "Hasil: rata-rata, tingkat, grafik, dan rekomendasi awal",
+            "Unduh: hasil audit CSV",
+        ],
+        "icon": "📊",
     },
 ]
 
