@@ -19,9 +19,10 @@ st.divider()
 
 PROGRAM = [
     {
-        "file": "pages/1_Audit_Alammu.py",
+        "file": "pages/1_Audit_Alammu_202453096.py",
         "judul": "Audit SI Penjualan",
         "objek": "CV Seleksi Alam Muria (Alammu)",
+        "nim": "202453096",
         "deskripsi": (
             "Formulir untuk mengevaluasi pengelolaan sistem informasi "
             "penjualan pada CV Seleksi Alam Muria. Pertanyaan disusun "
@@ -37,9 +38,10 @@ PROGRAM = [
         "icon": "🛒",
     },
     {
-        "file": "pages/2_Audit_Aliz.py",
+        "file": "pages/2_Audit_Aliz_202453128.py",
         "judul": "Audit SI dan Arsip Digital",
         "objek": "PT Aliz Dinamika",
+        "nim": "202453128",
         "deskripsi": (
             "Formulir simulasi audit untuk menilai pengelolaan sistem "
             "informasi dan dokumen digital (arsip). Lima domain COBIT 5 "
@@ -55,9 +57,10 @@ PROGRAM = [
         "icon": "🗂️",
     },
     {
-        "file": "pages/3_Audit_KAI.py",
+        "file": "pages/3_Audit_KAI_202453095.py",
         "judul": "Audit SI Access by KAI",
         "objek": "PT Kereta Api Indonesia (Persero)",
+        "nim": "202453095",
         "deskripsi": (
             "Formulir audit sistem pemesanan tiket Access by KAI dengan "
             "acuan COBIT 2019 yang distrukturkan dalam lima komponen COSO. "
@@ -73,9 +76,10 @@ PROGRAM = [
         "icon": "🚆",
     },
     {
-        "file": "pages/4_Audit_Maju.py",
+        "file": "pages/4_Audit_Maju_202453116.py",
         "judul": "Audit SI Berbasis COBIT (Umum)",
         "objek": "PT Maju Jaya (contoh)",
+        "nim": "202453116",
         "deskripsi": (
             "Prototipe formulir audit sistem informasi dengan lima domain "
             "COBIT dan lima indikator per domain. Auditor memberi skor "
@@ -99,6 +103,7 @@ for i, p in enumerate(PROGRAM):
         with st.container(border=True):
             st.markdown(f"### {p['icon']} {p['judul']}")
             st.write(f"**{p['objek']}**")
+            st.caption(f"NIM {p['nim']}")
             st.write(p["deskripsi"])
             if p["detail"]:
                 st.markdown("\n".join(f"- {d}" for d in p["detail"]))
